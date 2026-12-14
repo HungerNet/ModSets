@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   dependency-submission:
+    if: vars.SUBMIT_DEPENDENCY_GRAPH == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
