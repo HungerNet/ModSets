@@ -6,8 +6,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
 import settingdust.mod_sets.ModSets
 
-class ModSetsFancyMenuScreen : Screen(Component.literal("Mod Sets")) {
-    private val returnScreen = Minecraft.getInstance().screen
+class ModSetsFancyMenuScreen(private val returnScreen: Screen?) : Screen(Component.literal("Mod Sets")) {
     private var openedConfig = false
     private var returnedFromConfig = false
 
