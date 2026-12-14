@@ -26,6 +26,16 @@ Mod Sets lets modpack authors put optional mods on an in-game settings page. For
 3. Open **Changes** to review or undo edits on this page. Save to apply them, or choose **Done** to save pending changes across tabs.
 4. Restart Minecraft. Mod Sets records disabled mod IDs in `config/mod_sets/disabled_mods.json` and skips those mods on the next launch.
 
+### FancyMenu
+
+FancyMenu can open the Mod Sets configuration screen directly. Add a button with the **Open Screen or Custom GUI** action and use this screen identifier:
+
+```text
+settingdust.mod_sets.minecraft.ModSetsFancyMenuScreen
+```
+
+The entrypoint opens Mod Sets' Fzzy Config screen, which contains the rule pages and their normal interactive widgets.
+
 ## Modpack setup
 
 Each JSON file directly inside `config/mod_sets/rules/` creates a settings page. A rule on that page can target a single mod by its mod ID, all the mods in a subfolder of `mods/` by the folder name, or a set you name yourself. A named set takes precedence if its name matches a mod ID or folder name.
