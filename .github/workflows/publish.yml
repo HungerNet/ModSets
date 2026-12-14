@@ -48,9 +48,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Execute Gradle build
+        env:
+          GIT_VERSION: ${{ steps.release.outputs.tag }}
         run: ./gradlew build
 
       - name: Git Status
+        env:
+          GIT_VERSION: ${{ steps.release.outputs.tag }}
         run: |
           git status --porcelain
           ./gradlew printVersion

@@ -19,4 +19,20 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Execute Gradle build
-        run: ./gradlew build
+        run: |
+          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            GIT_VERSION="build-${GITHUB_SHA}" ./gradlew build
+          else
+            ./gradlew build
+          fi
+
+      - name: Create GitHub prerelease
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.sha }}
+          name: Development build ${{ github.sha }}
+          generate_release_notes: true
+          prerelease: true
+          make_latest: false
+          files: build/libs/mod-sets-*.jar
